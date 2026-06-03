@@ -9,6 +9,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   const API_key="d969403df823d5db9c07b3bfd8012fd5"
   //this key is not written like this in real world this will create security concerns
   //there are other ways to keep it secret-->env variables
+  cityInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      getWeatherButton.click()
+    }
+  })
   getWeatherButton.addEventListener('click',async ()=>{
     const city=cityInput.value.trim()
     if(!city)return
